@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+functions/node_modules/
+
+# firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*-debug.log
+
+# vercel
+.vercel/
+
+# env / secrets
+.env
+.env.local
+*.local
+
+# editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# build / temp
+dist/
+build/
+*.tmp
+_t*.js

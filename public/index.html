@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#070810">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Career OS">
+<title>Career OS — GenAI Switch</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/components.css">
+<link rel="stylesheet" href="/styles/protocol.css">
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-brand"><div class="ic">◆</div><span class="tt">Career OS</span></div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="ntab active" data-tab="home">Home</button>
+    <button class="ntab" data-tab="missions">Missions</button>
+    <button class="ntab" data-tab="dsa">DSA</button>
+    <button class="ntab" data-tab="reality">Reality</button>
+    <button class="ntab" data-tab="protocol">Protocol</button>
+    <button class="ntab" data-tab="reference">Reference</button>
+    <button class="ntab" data-tab="career">Career</button>
+    <button class="ntab" data-tab="map">Map</button>
+  </div>
+  <div class="nav-right" id="navRight"></div>
+</nav>
+<div id="xpbar"><div id="xpfill" style="width:0%"></div></div>
+<div id="notif"></div>
+
+<main id="main">
+  <div class="pane active" id="pane-home"></div>
+  <div class="pane" id="pane-missions"></div>
+  <div class="pane" id="pane-dsa"></div>
+  <div class="pane" id="pane-reality"></div>
+  <div class="pane" id="pane-protocol"></div>
+  <div class="pane" id="pane-reference"></div>
+  <div class="pane" id="pane-career"></div>
+  <div class="pane" id="pane-map"></div>
+</main>
+
+<!-- Auth gate (shown when Firebase configured but signed out) -->
+<div id="gate" style="display:none">
+  <div class="ob">
+    <div class="ic">◆</div>
+    <h2>Career OS</h2>
+    <p class="d">Sign in so your progress syncs across every device and you can get reminders even when the app is closed.</p>
+    <button class="gbtn" id="gateGoogle">
+      <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </button>
+    <button class="linkbtn" id="gateLocal">Use without an account (this device only)</button>
+  </div>
+</div>
+
+<!-- Onboarding (first run) -->
+<div id="onboard" style="display:none">
+  <div class="ob">
+    <div class="ic">🚀</div>
+    <h2>Set up your plan</h2>
+    <p class="d">26 weeks across 7 phases — Python & data foundations through neural nets, transformers, RAG, and multi-agent systems, with a DSA track and interview sprint woven in.</p>
+    <div class="field"><label>Your name</label><input type="text" id="obName" placeholder="Your name"></div>
+    <div class="field"><label>When did you actually start?</label><input type="date" id="obStart"></div>
+    <div class="field"><label>Target switch date</label><input type="date" id="obTarget"></div>
+    <div class="field"><label>Daily study hours</label><input type="number" id="obHours" min="1" max="12" value="3"></div>
+    <div class="field"><label>Rest day (protected — won't break your streak)</label>
+      <select id="obRest" class="ob-input"><option value="0" selected>Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select></div>
+    <button class="btn" id="obSubmit">Begin</button>
+    <p class="d" style="margin:12px 0 0">If you're already a few weeks in, set your real start date — the Reality tab uses it to tell you exactly where you stand.</p>
+  </div>
+</div>
+
+<!-- Completion modal -->
+<div class="modal" id="doneModal">
+  <div class="box">
+    <div style="font-size:48px;margin-bottom:14px">✓</div>
+    <h2 style="font-size:24px;font-weight:800;color:var(--teal);margin-bottom:10px">Plan complete</h2>
+    <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:18px">Foundations built, projects shipped, DSA done, interview sprint run. Whatever happens with applications next, this part was in your control and you did it.</p>
+    <button class="btn" onclick="document.getElementById('doneModal').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<!-- Research protocol popup -->
+<div class="modal" id="protoModal"></div>
+
+<!-- Study block session timer -->
+<div class="modal" id="sessModal"></div>
+</div>
+
+<script>
+// Register service workers (app shell + FCM). Fails silently in non-secure/local contexts.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW failed', e));
+    navigator.serviceWorker.register('/firebase-messaging-sw.js').catch(() => {});
+  });
+}
+</script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
